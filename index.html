@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101321">
+  <title>لینک‌کوتاه | کوتاه‌کننده لینک</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101321;--panel:#191f32;--muted:#9ba6bd;--text:#f4f6ff;--accent:#8b7cff;--line:#303951;--green:#42d6a0}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 0%,#29234d 0,transparent 45%),var(--bg);color:var(--text);display:grid;place-items:center;padding:24px}
+    .wrap{width:min(720px,100%)}.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:38px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#a99cff,#6855ec);display:grid;place-items:center;font-size:25px;box-shadow:0 10px 35px #7664ff55}
+    h1{font-size:clamp(28px,5vw,42px);margin:0 0 10px;text-align:center;letter-spacing:-1px}.subtitle{text-align:center;color:var(--muted);line-height:1.9;margin:0 auto 30px;max-width:520px}
+    .card{background:linear-gradient(145deg,#1d2439,#171c2d);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,34px);box-shadow:0 24px 80px #0005}
+    label{display:block;font-size:14px;color:#cbd2e5;margin-bottom:11px}.field{display:flex;gap:10px;background:#111729;border:1px solid #39445f;border-radius:14px;padding:7px;transition:.2s}.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff22}
+    input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:12px;font:inherit;direction:ltr;text-align:left}input::placeholder{color:#78839d}
+    button{border:0;border-radius:11px;padding:0 22px;background:linear-gradient(135deg,#9a8cff,#705cf0);color:white;font:inherit;font-weight:bold;cursor:pointer;transition:transform .15s,opacity .15s;white-space:nowrap}button:hover{transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait}
+    .hint{font-size:12px;color:var(--muted);margin:12px 3px 0}.result{display:none;margin-top:22px;border:1px solid #276b59;background:#142b2b;border-radius:16px;padding:18px}.result.show{display:block}.result-title{color:var(--green);font-size:14px;margin-bottom:12px}.result-row{display:flex;align-items:center;gap:10px}.result a{color:#b8ffe4;direction:ltr;text-align:left;overflow-wrap:anywhere;flex:1;text-decoration:none}.copy{background:#236b56;padding:11px 16px}
+    .error{display:none;color:#ff9b9b;font-size:13px;margin:14px 3px 0}.error.show{display:block}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{border:1px solid #2a334a;background:#171d2e;border-radius:15px;padding:16px;text-align:center;color:var(--muted);font-size:12px}.feature b{display:block;color:#e8eaff;font-size:14px;margin-bottom:7px}.foot{text-align:center;color:#66718a;font-size:12px;margin-top:25px}
+    @media(max-width:520px){.field{flex-direction:column}.field input{padding:14px}.field button{height:48px}.features{grid-template-columns:1fr}.result-row{align-items:stretch;flex-direction:column}.copy{height:44px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand"><div class="logo">↗</div><strong>لینک‌کوتاه</strong></div>
+    <h1>لینک‌های بلند، کوتاه می‌شوند</h1>
+    <p class="subtitle">آدرس اینترنتی طولانی‌ات را وارد کن و در چند ثانیه یک لینک کوتاه و آماده‌ی اشتراک‌گذاری تحویل بگیر.</p>
+    <section class="card">
+      <form id="shortenForm">
+        <label for="urlInput">آدرس لینک موردنظر</label>
+        <div class="field">
+          <input id="urlInput" type="url" placeholder="https://example.com/your/very/long/url" required autocomplete="url">
+          <button id="submitBtn" type="submit">کوتاه کن <span aria-hidden="true">←</span></button>
+        </div>
+        <p class="hint">آدرس باید با http:// یا https:// شروع شود.</p>
+      </form>
+      <div id="error" class="error" role="alert"></div>
+      <div id="result" class="result" aria-live="polite">
+        <div class="result-title">✓ لینک کوتاه شما آماده است</div>
+        <div class="result-row"><a id="shortUrl" href="#" target="_blank" rel="noopener noreferrer"></a><button class="copy" id="copyBtn" type="button">کپی لینک</button></div>
+      </div>
+    </section>
+    <div class="features">
+      <div class="feature"><b>⚡ سریع و ساده</b>ساخت لینک در چند لحظه</div>
+      <div class="feature"><b>🔗 قابل اشتراک</b>آدرس کوتاه و مرتب</div>
+      <div class="feature"><b>📋 کپی آسان</b>با یک کلیک لینک را کپی کن</div>
+    </div>
+    <div class="foot">ساخته‌شده برای مدیریت ساده‌تر لینک‌ها</div>
+  </main>
+<script>
+  // برای اجرای یکپارچه، مقدار خالی بگذارید تا API روی همین دامنه فراخوانی شود.
+  // اگر فرانت‌اند و بک‌اند جداگانه میزبانی می‌شوند، آدرس بک‌اند را وارد کنید.
+  const API_BASE_URL = '';
+  const API_URL = `${API_BASE_URL}/api/v1/urls/`;
+  const form = document.getElementById('shortenForm');
+  const input = document.getElementById('urlInput');
+  const submit = document.getElementById('submitBtn');
+  const result = document.getElementById('result');
+  const shortUrl = document.getElementById('shortUrl');
+  const errorBox = document.getElementById('error');
+  const copyBtn = document.getElementById('copyBtn');
+
+  function showError(message) {
+    errorBox.textContent = message;
+    errorBox.classList.add('show');
+    result.classList.remove('show');
+  }
+  function extractShortUrl(data) {
+    // چند نام رایج پاسخ API پشتیبانی می‌شود؛ در صورت نیاز با خروجی بک‌اند هماهنگ کنید.
+    const value = data.short_url || data.shortUrl || data.shortenedUrl || data.url || data.link;
+    if (typeof value === 'string') return value;
+    if (value && typeof value === 'object') return value.href || value.url;
+    return null;
+  }
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    errorBox.classList.remove('show');
+    result.classList.remove('show');
+    const originalUrl = input.value.trim();
+    try {
+      const parsed = new URL(originalUrl);
+      if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('فقط لینک‌های HTTP و HTTPS پشتیبانی می‌شوند.');
+    } catch (e) {
+      showError(e.message || 'لطفاً یک آدرس اینترنتی معتبر وارد کنید.');
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = 'در حال ساخت...';
+    try {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({target_url: originalUrl})
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || data.message || data.error || `خطای سرور (${response.status})`);
+      const value = extractShortUrl(data);
+      if (!value) throw new Error('پاسخ سرور قابل تشخیص نیست؛ نام فیلد لینک کوتاه را در تابع extractShortUrl تنظیم کنید.');
+      const finalUrl = new URL(value, window.location.origin).href;
+      shortUrl.href = finalUrl;
+      shortUrl.textContent = finalUrl;
+      result.classList.add('show');
+    } catch (e) {
+      showError(e.message || 'ارتباط با سرور برقرار نشد. آدرس API و فعال بودن بک‌اند را بررسی کنید.');
+    } finally {
+      submit.disabled = false;
+      submit.innerHTML = 'کوتاه کن <span aria-hidden="true">←</span>';
+    }
+  });
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(shortUrl.href);
+      copyBtn.textContent = 'کپی شد ✓';
+      setTimeout(() => copyBtn.textContent = 'کپی لینک', 1600);
+    } catch {
+      showError('کپی خودکار انجام نشد؛ لینک را انتخاب و دستی کپی کنید.');
+    }
+  });
+</script>
+</body>
+</html>
